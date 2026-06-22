@@ -39,9 +39,10 @@ pub async fn enforce(State(st): State<SecurityState>, req: Request, next: Next) 
         if !origin_allowed(origin, st.port) {
             return (StatusCode::FORBIDDEN, "forbidden origin").into_response();
         }
-        // §2.3 — bearer required on the API surface EXCEPT the nonce-exchange bootstrap.
-        if path != "/api/session" && !bearer_ok(cookie_bearer(headers).as_deref(), st.token.as_str())
-        {
+        // §2.3 — bearer required on the API surface EXCEPT the nonce-exchange bootstrap
+        // (/api/session) and the WS handshake (/api/events authenticates in its FIRST FRAME).
+        let bearer_exempt = path == "/api/session" || path == "/api/events";
+        if !bearer_exempt && !bearer_ok(cookie_bearer(headers).as_deref(), st.token.as_str()) {
             return (StatusCode::UNAUTHORIZED, "unauthorized").into_response();
         }
     }

@@ -28,3 +28,8 @@ anyhow = "1"               # error handling (pure-Rust, gtk-free)
 opentrapp-core = { path = "../core" }
 # Optional single-binary asset embedding (§5); or serve app/dist/ from a path.
 # rust-embed = "8"
+
+[dev-dependencies]
+# Live WS client for the spike's stream-line proof (test-only; pure-Rust, gtk-free).
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
