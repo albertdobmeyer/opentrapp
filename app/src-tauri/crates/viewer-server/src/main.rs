@@ -21,7 +21,9 @@ async fn main() -> anyhow::Result<()> {
     assert!(addr.ip().is_loopback(), "viewer-server MUST bind loopback only");
 
     // 2. Mint a ≥256-bit token + a single-use launch nonce; persist {port,token} 0600 (spec §2.3).
-    let _session = session::Session::new(addr.port()); // TODO: writes ~/.opentrapp/viewer/<…> mode 0600
+    // TODO: real dir = ~/.opentrapp/viewer/ ; mint_in writes a 0600 session.json + a launch nonce.
+    let (_session, _path) =
+        session::Session::mint_in(addr.port(), std::path::Path::new("/tmp/opentrapp-viewer-spike"))?;
 
     // 3. Build the app: routes + WS + session-exchange + SPA fallback, wrapped in the security layer.
     //    let core = opentrapp_core::Engine::open()?;   // shared orchestration handle (no duplication)
