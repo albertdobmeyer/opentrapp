@@ -25,5 +25,3 @@ impl Session {
 }
 
 // pub fn router() -> axum::Router { Router::new().route("/api/session", post(exchange)) }
-
-#![allow(dead_code)]

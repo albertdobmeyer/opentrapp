@@ -3,12 +3,11 @@
 # Phase B (ADR-0019) adds two tauri-free members: the headless daemon + its core.
 # `fuzz/` is a workspace-of-its-own and is intentionally not a member.
 [workspace]
-members = ["crates/core", "crates/daemon"]
-# crates/viewer-server is a SCAFFOLD for the de-Tauri loopback web GUI (ADR-0022 /
-# docs/specs/2026-06-17-loopback-web-gui-implementation.md). Excluded — and therefore
-# ignored by cargo, CI, and Cargo.lock — until the §0 de-risking spike passes its
-# threat-model review. The implementing agent moves it to `members` at migration step 2.
-exclude = ["crates/viewer-server"]
+members = ["crates/core", "crates/daemon", "crates/viewer-server"]
+# crates/viewer-server: SCAFFOLD for the de-Tauri loopback web GUI (ADR-0022 /
+# docs/specs/2026-06-17-loopback-web-gui-implementation.md). ACTIVATED on this
+# scratch spike branch (spike/de-tauri-loopback) for the §0 de-risking spike; on
+# main it stays excluded until the spike passes its threat-model review.
 resolver = "2"
 
 [package]

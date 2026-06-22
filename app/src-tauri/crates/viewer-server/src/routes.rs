@@ -74,5 +74,3 @@
 // W-tagged handlers (write_config, pause/resume/restart_perimeter, save_credentials,
 // commit_activation, apply_allowlist_decision, retry_bootstrap): these MUST go through the
 // ADR-0021 danger-gate — no direct agent-callable edge to the weakening write.
-
-#![allow(dead_code)]

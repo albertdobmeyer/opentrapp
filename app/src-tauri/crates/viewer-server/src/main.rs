@@ -6,6 +6,7 @@
 //! /api/session + SPA static) → write {port,token} to a 0600 file → open the browser to a
 //! bare loopback URL carrying a single-use launch nonce in the URL *fragment* → on session
 //! end / idle, tear down. ON-DEMAND ONLY: never start this from the always-on daemon path.
+#![allow(dead_code)] // SPIKE: scaffold stubs not yet all wired; tighten as the spike fills in.
 
 mod security;
 mod routes;

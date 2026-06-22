@@ -22,5 +22,3 @@
 
 // pub fn router() -> axum::Router { Router::new().route("/api/events", get(ws_upgrade)) }
 // async fn ws_upgrade(...) { /* verify Origin (§2.2) + first-frame bearer (§2.3), then fan out */ }
-
-#![allow(dead_code)]
